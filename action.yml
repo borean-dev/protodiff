@@ -1,0 +1,31 @@
+name: ProtoDiff Protobuf Breaking Change Gate
+description: "Catch wire-breaking Protobuf and gRPC schema changes in CI with SARIF, GitHub annotations, and MCP."
+branding: { icon: layers, color: purple }
+inputs:
+  old:
+    description: Baseline .proto file
+    required: true
+  new:
+    description: Candidate .proto file
+    required: true
+  fail-on:
+    description: Gate on breaking or risky changes
+    default: breaking
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        package-manager-cache: false
+    - shell: bash
+      env:
+        BASE: ${{ inputs.old }}
+        CANDIDATE: ${{ inputs.new }}
+        THRESHOLD: ${{ inputs.fail-on }}
+      run: |
+        cli="$GITHUB_ACTION_PATH/src/cli.ts"
+        status=0
+        node "$cli" diff --format markdown --fail-on "$THRESHOLD" -- "$BASE" "$CANDIDATE" >> "$GITHUB_STEP_SUMMARY" || status=$?
+        node "$cli" diff --format github --fail-on "$THRESHOLD" -- "$BASE" "$CANDIDATE" || status=$?
+        exit "$status"

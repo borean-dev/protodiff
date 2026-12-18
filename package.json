@@ -1,0 +1,18 @@
+{
+  "name": "protodiff",
+  "version": "1.0.0",
+  "description": "Catch wire-breaking Protobuf and gRPC schema changes in CI with SARIF, GitHub annotations, and MCP.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://protodiff.borean.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/borean-dev/protodiff.git"
+  },
+  "bin": {
+    "protodiff": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test"
+  }
+}
